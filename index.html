@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verificador de planes de trabajo SCAMS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="etiqueta">Prototipo · uso interno</p>
+      <h1>Verificador de planes de trabajo SCAMS</h1>
+      <p class="bajada">Carga uno o varios planes en Word (.docx) con la plantilla del programa. La herramienta revisa cada campo y entrega un listado de observaciones antes de la aprobación.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="carga" id="zona" tabindex="0" aria-label="Zona para cargar archivos">
+      <input type="file" id="archivo" accept=".docx" multiple hidden>
+      <div class="carga-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h5v2H8z"/></svg>
+      </div>
+      <p><strong>Arrastra aquí los planes</strong> o <button type="button" class="enlace" id="elegir">elige archivos</button></p>
+      <p class="nota">Solo .docx. Los archivos se procesan en memoria y no se guardan.</p>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="barra">
+        <div class="totales" id="totales"></div>
+        <div class="acciones">
+          <label class="filtro">Mostrar
+            <select id="filtro">
+              <option value="todos">Todas las observaciones</option>
+              <option value="error">Solo errores</option>
+              <option value="revisar">Solo por revisar</option>
+              <option value="sugerencia">Solo sugerencias</option>
+            </select>
+          </label>
+          <button type="button" class="boton secundario" id="csv">Descargar CSV</button>
+          <button type="button" class="boton secundario" id="limpiar">Limpiar</button>
+        </div>
+      </div>
+      <div id="resultados"></div>
+    </section>
+
+    <details class="reglas">
+      <summary>¿Qué revisa la herramienta?</summary>
+      <div class="reglas-cuerpo">
+        <div>
+          <h3>I. Identificación</h3>
+          <ul>
+            <li>Campos vacíos o con el ejemplo de la plantilla ("Ej. …").</li>
+            <li>Sello y requisito técnico según la Tabla N°1 del manual (p. 10), y que el RT pertenezca al sello declarado.</li>
+            <li>Nivel: solo Inicial, Avanzado o Consolidado (sección 2.4). Detecta niveles del SCAM tradicional.</li>
+            <li>ODS y año del plan.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>II y III. Diagnóstico y matriz</h3>
+          <ul>
+            <li>Línea base vacía o sin datos numéricos.</li>
+            <li>Campos vacíos en cada acción (técnica, educativa, de fiscalización).</li>
+            <li>"No aplica" sin justificación o sin alternativa.</li>
+            <li>Metas sin valor numérico; fórmulas de porcentaje sin división o con denominador fijo.</li>
+            <li>Fiscalizaciones que en realidad son medios de verificación; indicadores repetidos.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Recursos y gobernanza</h3>
+          <ul>
+            <li>"$ X.XXX.XXX" de la plantilla, celdas solo con "$" o plan sin montos.</li>
+            <li>Mismo monto en recursos municipales y valorados (posible doble registro).</li>
+            <li>Financiamiento externo "posible" o postulado.</li>
+            <li>Fecha y acta de CAM y CAC vacías o incompletas; Concejo si compromete presupuesto.</li>
+            <li>Textos de borrador en todo el documento.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="nota">Las observaciones son alertas para el equipo revisor y no reemplazan la revisión técnica del plan.</p>
+    </details>
+  </main>
+
+  <footer class="contenedor pie">Prototipo elaborado a partir de la sistematización de la base del Programa Piloto SCAMS · Manual SCAMS Piloto v2</footer>
+  <script src="app.js"></script>
+</body>
+</html>
