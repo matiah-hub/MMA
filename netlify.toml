@@ -1,15 +1,11 @@
-# Configuración para publicar en Netlify.
-# La página está en /frontend y el backend es la función netlify/functions/verificar.js
-
 [build]
-  publish = "frontend"
-  functions = "netlify/functions"
+  publish = "."
+  functions = "."
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["backend/catalogo.json"]
+  included_files = ["catalogo.json"]
 
-# La página llama a /api/verificar, igual que en el servidor local
 [[redirects]]
   from = "/api/verificar"
   to = "/.netlify/functions/verificar"
