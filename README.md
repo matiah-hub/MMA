@@ -59,7 +59,7 @@ Tipos de observación:
 
 | Sección | Reglas |
 |---|---|
-| I. Identificación | Campos vacíos o con el ejemplo de la plantilla; sello y RT según la Tabla N°1 y coherencia entre ambos; nivel solo Inicial, Avanzado o Consolidado (detecta niveles del SCAM tradicional); ODS; año del plan |
+| I. Identificación | Municipio declarado distinto al seleccionado por el revisor o al que menciona el propio plan ("la comuna de…"); campos vacíos o con el ejemplo de la plantilla; sello y RT según la Tabla N°1 y coherencia entre ambos; nivel solo Inicial, Avanzado o Consolidado (detecta niveles del SCAM tradicional); ODS; año del plan |
 | II. Diagnóstico | Línea base vacía o sin datos numéricos |
 | III. Matriz | Campos vacíos por acción; "No aplica" sin justificación o sin alternativa; metas sin valor numérico; fórmulas de porcentaje sin división o con denominador fijo; fiscalizaciones que son medios de verificación; indicador o meta repetidos |
 | Recursos | "$ X.XXX.XXX" de la plantilla; celdas solo con "$"; plan sin montos; mismo monto en municipales y valorados; financiamiento "posible" o postulado |
