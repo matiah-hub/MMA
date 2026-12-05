@@ -18,7 +18,8 @@ exports.handler = async (event) => {
   if (!event.body) return json(400, { error: 'No se recibió ningún archivo.' });
   try {
     const buf = Buffer.from(event.body, event.isBase64Encoded ? 'base64' : 'binary');
-    return json(200, verificarPlan(leerDocx(buf), nombre));
+    const municipio = (event.queryStringParameters && event.queryStringParameters.municipio) || '';
+    return json(200, verificarPlan(leerDocx(buf), nombre, { municipio }));
   } catch (e) {
     return json(422, { error: e.message });
   }
