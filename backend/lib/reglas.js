@@ -9,7 +9,7 @@ const corto = (t, n = 160) => { t = (t || '').replace(/\s+/g, ' ').trim(); retur
 const esPlaceholder = (t) => /x\.?xxx|xx\.xxx|\$\s*x\b/i.test(t || '');
 const sinContenido = (t) => !(t || '').replace(/[\s_\/\.\-:\(\)]/g, '');
 
-function verificarPlan(bloques, nombreArchivo) {
+function verificarPlan(bloques, nombreArchivo, opciones = {}) {
   const H = [];
   const add = (nivel, seccion, regla, mensaje, evidencia) => H.push({ nivel, seccion, regla, mensaje, evidencia: evidencia ? corto(evidencia) : '' });
 
@@ -44,6 +44,32 @@ function verificarPlan(bloques, nombreArchivo) {
   for (const [k, etiqueta] of [['municipio', 'Nombre del Municipio'], ['sello', 'Sello Ambiental'], ['requisito', 'Requisito Técnico'], ['nivel', 'Nivel de Certificación'], ['unidad', 'Unidad Municipal Responsable']]) {
     if (ident[k] === null) add('revisar', 'I. Identificación', 'Campo faltante', `No se encontró el campo "${etiqueta}".`, '');
     else if (sinContenido(ident[k])) add('error', 'I. Identificación', 'Campo vacío', `El campo "${etiqueta}" está vacío.`, ident[k]);
+  }
+
+  // Municipio: comparar lo declarado con el municipio esperado y con el contenido del plan
+  const lista = catalogo.municipios_participantes;
+  const limpiarMuni = (t) => norm(t).replace(/^(la\s+)?(ilustre|i\.?)\s+/, '').replace(/^(municipalidad|municipio|comuna)\s+de\s+/, '').replace(/[.,;:]+$/, '').trim();
+  const reconocer = (t) => {
+    const n = limpiarMuni(t);
+    const hits = lista.filter((m) => n === norm(m) || n.startsWith(norm(m) + ' ') || n.endsWith(' ' + norm(m)));
+    return hits.sort((a, b) => b.length - a.length)[0] || null;
+  };
+  const muniDeclarado = ident.municipio && !sinContenido(ident.municipio) ? reconocer(ident.municipio) : null;
+  if (ident.municipio && !sinContenido(ident.municipio) && !muniDeclarado) add('revisar', 'I. Identificación', 'Municipio', 'El municipio declarado no está entre los municipios participantes del piloto.', ident.municipio);
+  if (opciones.municipio && muniDeclarado && norm(muniDeclarado) !== norm(opciones.municipio)) {
+    add('error', 'I. Identificación', 'Municipio distinto', `El plan declara "${ident.municipio}", pero fue cargado como plan de ${opciones.municipio}.`, ident.municipio);
+  }
+  // Menciones del tipo "comuna de X" o "municipalidad de X" fuera del campo de identificación
+  const cuerpo = norm(todo.replace(/^Nombre del Municipio.*$/im, ''));
+  const menciones = {};
+  for (const m of lista) {
+    const re = new RegExp('(comuna|municipalidad|municipio|ciudad) de ' + norm(m).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z])', 'g');
+    const n = (cuerpo.match(re) || []).length;
+    if (n) menciones[m] = n;
+  }
+  if (muniDeclarado && !menciones[muniDeclarado]) {
+    const otros = Object.entries(menciones).filter(([m]) => m !== muniDeclarado && !(muniDeclarado.startsWith(m) || m.startsWith(muniDeclarado)));
+    if (otros.length) add('revisar', 'I. Identificación', 'Municipio inconsistente', `El plan declara "${ident.municipio}", pero el texto se refiere a ${otros.map(([m, n]) => `la comuna de ${m} (${n} ${n === 1 ? 'vez' : 'veces'})`).join(' y ')}. Puede ser un plan copiado de otro municipio.`, ident.municipio);
   }
 
   // Sello
