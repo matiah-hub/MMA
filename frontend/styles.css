@@ -22,6 +22,9 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ari
 .etiqueta { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; opacity: .85; }
 .bajada { margin: 0; max-width: 720px; opacity: .92; }
 
+.selector { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; }
+.selector label { font-weight: 600; }
+.selector select { min-width: 280px; }
 .carga { background: var(--superficie); border: 2px dashed var(--borde); border-radius: var(--radio); padding: 32px; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
 .carga:focus, .carga.activa { outline: none; border-color: var(--primario); background: var(--primario-claro); }
 .carga p { margin: 6px 0; }

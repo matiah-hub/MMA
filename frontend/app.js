@@ -10,6 +10,9 @@ const filtro = document.getElementById('filtro');
 const ETIQUETA = { error: 'Error', revisar: 'Revisar', sugerencia: 'Sugerencia' };
 const ORDEN_SECCIONES = ['General', 'I. Identificación', 'II. Diagnóstico', 'III. Matriz', 'Recursos', 'IV. Gobernanza'];
 let informes = [];
+const MUNICIPIOS = ['Coihueco', 'Coquimbo', 'Curicó', 'Huasco', 'La Unión', 'Lautaro', 'Los Sauces', 'Los Vilos', 'Máfil', 'Melipeuco', 'Mulchén', 'Paihuano', 'Paillaco', 'Panguipulli', 'Río Bueno', 'San Carlos', 'San Javier', 'San Nicolás', 'San Pedro', 'San Pedro de la Paz', 'San Rosendo', 'Teodoro Schmidt', 'Valdivia', 'Vicuña', 'Victoria'];
+const selMuni = document.getElementById('municipio');
+MUNICIPIOS.forEach((m) => selMuni.add(new Option(m === 'San Pedro' ? 'San Pedro (Melipilla)' : m, m)));
 const plural = (n, k) => `${n} ${k === 'error' ? (n === 1 ? 'error' : 'errores') : k === 'revisar' ? 'por revisar' : (n === 1 ? 'sugerencia' : 'sugerencias')}`;
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,9 +38,15 @@ async function procesar(archivos) {
     try {
       if (!/\.docx$/i.test(archivo.name)) throw new Error('Solo se aceptan archivos .docx. Si el plan está en .doc o PDF, guárdalo como .docx en Word.');
       if (archivo.size > 4 * 1024 * 1024) throw new Error('El archivo supera los 4 MB que admite la versión en línea. Prueba guardándolo sin imágenes o usa la versión local.');
-      const resp = await fetch('/api/verificar?nombre=' + encodeURIComponent(archivo.name), {
+      const resp = await fetch('/api/verificar?nombre=' + encodeURIComponent(archivo.name) + '&municipio=' + encodeURIComponent(selMuni.value), {
         method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-Nombre-Archivo': encodeURIComponent(archivo.name) }, body: archivo,
       });
+      const tipo = resp.headers.get('content-type') || '';
+      if (!tipo.includes('application/json')) {
+        throw new Error(resp.status === 404
+          ? 'No se encontró el servicio de verificación. Revisa que la función de Netlify esté publicada.'
+          : 'El servidor respondió con un error (' + resp.status + '). Intenta de nuevo.');
+      }
       const datos = await resp.json();
       if (!resp.ok) throw new Error(datos.error || 'No se pudo procesar el archivo.');
       Object.assign(informe, datos, { estado: 'listo', cerrada: false });

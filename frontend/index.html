@@ -16,6 +16,14 @@
   </header>
 
   <main class="contenedor">
+    <div class="selector">
+      <label for="municipio">Municipio que envía los planes</label>
+      <select id="municipio">
+        <option value="">Sin indicar (solo se revisa la coherencia interna)</option>
+      </select>
+      <span class="nota">Si se indica, la herramienta avisa cuando un plan declara otro municipio.</span>
+    </div>
+
     <section class="carga" id="zona" tabindex="0" aria-label="Zona para cargar archivos">
       <input type="file" id="archivo" accept=".docx" multiple hidden>
       <div class="carga-icono" aria-hidden="true">
@@ -53,6 +61,7 @@
             <li>Campos vacíos o con el ejemplo de la plantilla ("Ej. …").</li>
             <li>Sello y requisito técnico según la Tabla N°1 del manual (p. 10), y que el RT pertenezca al sello declarado.</li>
             <li>Nivel: solo Inicial, Avanzado o Consolidado (sección 2.4). Detecta niveles del SCAM tradicional.</li>
+            <li>Municipio declarado distinto al seleccionado o al que menciona el propio plan (posible copia de otro municipio).</li>
             <li>ODS y año del plan.</li>
           </ul>
         </div>
