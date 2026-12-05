@@ -1,6 +1,10 @@
 {
   "fuente": "Manual SCAMS Piloto v2: Tabla N°1 (p. 10) y sección 2.4 (p. 16)",
-  "niveles_validos": ["Inicial", "Avanzado", "Consolidado"],
+  "niveles_validos": [
+    "Inicial",
+    "Avanzado",
+    "Consolidado"
+  ],
   "niveles_no_validos": {
     "excelencia sobresaliente": "Excelencia Sobresaliente (SCAM tradicional)",
     "excelencia": "Excelencia (SCAM tradicional)",
@@ -11,51 +15,252 @@
     "simple": "Simple"
   },
   "sellos": [
-    { "nombre": "Gestión Municipal de Cambio Climático", "claves": ["cambio climatico"],
+    {
+      "nombre": "Gestión Municipal de Cambio Climático",
+      "claves": [
+        "cambio climatico"
+      ],
       "rt": [
-        { "num": "RT1", "nombre": "Gestión hídrica", "claves": ["hidric"] },
-        { "num": "RT2", "nombre": "Plan de trabajo comunal de cambio climático", "claves": ["plan de trabajo comunal", "plan de accion comunal", "paccc"] },
-        { "num": "RT3", "nombre": "Huella de carbono municipal", "claves": ["huella de carbono municipal"] },
-        { "num": "RT4", "nombre": "Huella de carbono comunal", "claves": ["huella de carbono comunal"] }
-      ] },
-    { "nombre": "Gestión Municipal de Residuos", "claves": ["residuos"],
+        {
+          "num": "RT1",
+          "nombre": "Gestión hídrica",
+          "claves": [
+            "hidric"
+          ]
+        },
+        {
+          "num": "RT2",
+          "nombre": "Plan de trabajo comunal de cambio climático",
+          "claves": [
+            "plan de trabajo comunal",
+            "plan de accion comunal",
+            "paccc"
+          ]
+        },
+        {
+          "num": "RT3",
+          "nombre": "Huella de carbono municipal",
+          "claves": [
+            "huella de carbono municipal"
+          ]
+        },
+        {
+          "num": "RT4",
+          "nombre": "Huella de carbono comunal",
+          "claves": [
+            "huella de carbono comunal"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Gestión Municipal de Residuos",
+      "claves": [
+        "residuos"
+      ],
       "rt": [
-        { "num": "RT1", "nombre": "Valorización orgánica", "claves": ["organic"] },
-        { "num": "RT2", "nombre": "Manejo de RSD", "claves": ["rsd", "solidos domiciliarios", "inorg_", "reciclab"] },
-        { "num": "RT3", "nombre": "Reducción de microbasurales", "claves": ["microbasural", "basurales"] },
-        { "num": "RT4", "nombre": "Residuos voluminosos", "claves": ["voluminos"] }
-      ] },
-    { "nombre": "Gestión Municipal de Comunidades Saludables", "claves": ["comunidad saludable", "comunidades saludables"],
+        {
+          "num": "RT1",
+          "nombre": "Valorización orgánica",
+          "claves": [
+            "organic"
+          ]
+        },
+        {
+          "num": "RT2",
+          "nombre": "Manejo de RSD",
+          "claves": [
+            "rsd",
+            "solidos domiciliarios",
+            "inorg_",
+            "reciclab"
+          ]
+        },
+        {
+          "num": "RT3",
+          "nombre": "Reducción de microbasurales",
+          "claves": [
+            "microbasural",
+            "basurales"
+          ]
+        },
+        {
+          "num": "RT4",
+          "nombre": "Residuos voluminosos",
+          "claves": [
+            "voluminos"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Gestión Municipal de Comunidades Saludables",
+      "claves": [
+        "comunidad saludable",
+        "comunidades saludables"
+      ],
       "rt": [
-        { "num": "RT1", "nombre": "Arbolado urbano", "claves": ["arbolado"] },
-        { "num": "RT2", "nombre": "Tenencia responsable de mascotas y apoyo en el control de perros salvajes o bravíos", "claves": ["tenencia", "mascota"] },
-        { "num": "RT3", "nombre": "Gestión del ruido", "claves": ["ruido"] },
-        { "num": "RT4", "nombre": "Gestión de olores molestos", "claves": ["olor"] },
-        { "num": "RT5", "nombre": "Gestión de contaminación lumínica comunal", "claves": ["luminica"] }
-      ] },
-    { "nombre": "Gestión Municipal de Biodiversidad Comunal", "claves": ["biodiversidad"],
+        {
+          "num": "RT1",
+          "nombre": "Arbolado urbano",
+          "claves": [
+            "arbolado"
+          ]
+        },
+        {
+          "num": "RT2",
+          "nombre": "Tenencia responsable de mascotas y apoyo en el control de perros salvajes o bravíos",
+          "claves": [
+            "tenencia",
+            "mascota"
+          ]
+        },
+        {
+          "num": "RT3",
+          "nombre": "Gestión del ruido",
+          "claves": [
+            "ruido"
+          ]
+        },
+        {
+          "num": "RT4",
+          "nombre": "Gestión de olores molestos",
+          "claves": [
+            "olor"
+          ]
+        },
+        {
+          "num": "RT5",
+          "nombre": "Gestión de contaminación lumínica comunal",
+          "claves": [
+            "luminica"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Gestión Municipal de Biodiversidad Comunal",
+      "claves": [
+        "biodiversidad"
+      ],
       "rt": [
-        { "num": "RT1", "nombre": "Humedales urbanos", "claves": ["humedal"] },
-        { "num": "RT2", "nombre": "Biodiversidad urbana", "claves": ["biodiversidad urbana"] },
-        { "num": "RT3", "nombre": "Gestión ambiental de borde costero", "claves": ["borde costero", "marino"] },
-        { "num": "RT4", "nombre": "Comunidades portal", "claves": ["portal"] },
-        { "num": "RT5", "nombre": "Conservación del paisaje", "claves": ["paisaje"] }
-      ] },
-    { "nombre": "Gestión Municipal de Calidad de Aire", "claves": ["calidad del aire", "calidad de aire"],
+        {
+          "num": "RT1",
+          "nombre": "Humedales urbanos",
+          "claves": [
+            "humedal"
+          ]
+        },
+        {
+          "num": "RT2",
+          "nombre": "Biodiversidad urbana",
+          "claves": [
+            "biodiversidad urbana"
+          ]
+        },
+        {
+          "num": "RT3",
+          "nombre": "Gestión ambiental de borde costero",
+          "claves": [
+            "borde costero",
+            "marino"
+          ]
+        },
+        {
+          "num": "RT4",
+          "nombre": "Comunidades portal",
+          "claves": [
+            "portal"
+          ]
+        },
+        {
+          "num": "RT5",
+          "nombre": "Conservación del paisaje",
+          "claves": [
+            "paisaje"
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Gestión Municipal de Calidad de Aire",
+      "claves": [
+        "calidad del aire",
+        "calidad de aire"
+      ],
       "rt": [
-        { "num": "RT1", "nombre": "Gestión Municipal de Calidad de Aire", "claves": ["aire"] }
-      ] }
+        {
+          "num": "RT1",
+          "nombre": "Gestión Municipal de Calidad de Aire",
+          "claves": [
+            "aire"
+          ]
+        }
+      ]
+    }
   ],
   "textos_borrador": [
-    "algo como", "podria plantearse", "si es pertinente", "en este punto consultar",
-    "consultar si", "lorem ipsum", "completar aqui", "[nombre", "xxxx"
+    "algo como",
+    "podria plantearse",
+    "si es pertinente",
+    "en este punto consultar",
+    "consultar si",
+    "lorem ipsum",
+    "completar aqui",
+    "[nombre",
+    "xxxx"
   ],
   "palabras_control_en_terreno": [
-    "inspecci", "fiscaliz", "patrull", "operativ", "control", "citaci", "sanci", "multa",
-    "juzgado", "ordenanza", "denuncia", "supervis", "verificacion en terreno", "visita"
+    "inspecci",
+    "fiscaliz",
+    "patrull",
+    "operativ",
+    "control",
+    "citaci",
+    "sanci",
+    "multa",
+    "juzgado",
+    "ordenanza",
+    "denuncia",
+    "supervis",
+    "verificacion en terreno",
+    "visita"
   ],
   "palabras_medio_de_verificacion": [
-    "registro fotografico", "fotografia", "lista de asistencia", "listas de asistencia",
-    "registro de asistencia", "informe", "reporte", "acta"
+    "registro fotografico",
+    "fotografia",
+    "lista de asistencia",
+    "listas de asistencia",
+    "registro de asistencia",
+    "informe",
+    "reporte",
+    "acta"
+  ],
+  "municipios_participantes": [
+    "Coihueco",
+    "Coquimbo",
+    "Curicó",
+    "Huasco",
+    "La Unión",
+    "Lautaro",
+    "Los Sauces",
+    "Los Vilos",
+    "Máfil",
+    "Melipeuco",
+    "Mulchén",
+    "Paihuano",
+    "Paillaco",
+    "Panguipulli",
+    "Río Bueno",
+    "San Carlos",
+    "San Javier",
+    "San Nicolás",
+    "San Pedro",
+    "San Pedro de la Paz",
+    "San Rosendo",
+    "Teodoro Schmidt",
+    "Valdivia",
+    "Vicuña",
+    "Victoria"
   ]
 }

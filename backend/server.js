@@ -36,7 +36,8 @@ const servidor = http.createServer((req, res) => {
       if (cancelado) return;
       try {
         const bloques = leerDocx(Buffer.concat(partes));
-        const resultado = verificarPlan(bloques, nombre);
+        const municipio = url.searchParams.get('municipio') || '';
+        const resultado = verificarPlan(bloques, nombre, { municipio });
         console.log(`[${new Date().toLocaleTimeString('es-CL')}] ${nombre}: ${resultado.resumen.error} errores, ${resultado.resumen.revisar} por revisar`);
         responderJson(res, 200, resultado);
       } catch (e) {
